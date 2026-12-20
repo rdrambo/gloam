@@ -1,0 +1,13 @@
+# Disco
+# Each block gets a random color every half second.
+when start
+  repeat 6 times
+    spawn block at random 0 to 176, random 0 to 112
+  end
+end
+
+every 15 ticks
+  for each block
+    set it.color to random 0 to 23
+  end
+end

@@ -1,0 +1,21 @@
+# Make your own instruction
+# A "to" block is a set of lines you can run by name.
+when start
+  set score to 0
+  spawn hero at 88, 56
+end
+
+to celebrate
+  change score by 100
+  set background to random 0 to 23
+  play sound "power"
+end
+
+when button a
+  do celebrate
+end
+
+when button b
+  do celebrate
+  do celebrate
+end

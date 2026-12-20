@@ -1,0 +1,11 @@
+{
+  "gloam": 1,
+  "name": "Sound board",
+  "code": "# Sound board\n# A plays a built-in sound, B plays one this cart made up.\nevery tick\n  write \"a: coin   b: zap\" at 60, 60\nend\n\nwhen button a\n  play sound \"coin\"\n  say \"coin\"\nend\n\nwhen button b\n  play sound \"zap\"\n  say \"zap\"\nend\n",
+  "sounds": {
+    "zap": {
+      "voice": "wobble",
+      "notes": "C6 G5 C5 G4"
+    }
+  }
+}

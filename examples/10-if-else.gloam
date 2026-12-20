@@ -1,0 +1,16 @@
+# Report card
+# Press A to roll a score, and get a different message for each range.
+when start
+  set roll to 0
+end
+
+when button a
+  set roll to random 1 to 100
+  if roll > 90
+    say "amazing! " + roll
+  else if roll > 50
+    say "not bad: " + roll
+  else
+    say "oof: " + roll
+  end
+end

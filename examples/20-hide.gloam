@@ -1,0 +1,13 @@
+# Now you see me
+# Press A to hide the ghost, B to bring it back.
+when start
+  spawn ghost at 88, 56
+end
+
+when button a
+  hide ghost
+end
+
+when button b
+  show ghost
+end

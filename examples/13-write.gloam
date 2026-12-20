@@ -1,0 +1,14 @@
+# Clock
+# write puts small text on screen for one tick, so write it every tick.
+when start
+  set clock to 0
+end
+
+every 1 seconds
+  change clock by 1
+end
+
+every tick
+  write "time: " + clock at 4, 4
+  write "tick " + tick at 4, 120 in 7
+end

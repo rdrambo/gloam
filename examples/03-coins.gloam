@@ -1,0 +1,20 @@
+# Catch coins
+# A new coin appears each time you grab one.
+when start
+  set score to 0
+  spawn hero at 88, 100
+  spawn coin at random 0 to 176, random 16 to 80
+end
+
+every tick
+  if button left then move hero left 3
+  if button right then move hero right 3
+  if button up then move hero up 3
+  if button down then move hero down 3
+end
+
+when hero touches coin
+  change score by 10
+  play sound "coin"
+  move other to random 0 to 176, random 16 to 80
+end

@@ -1,0 +1,18 @@
+# Getting warmer
+# The lantern turns red when the ghost gets close.
+when start
+  spawn lantern at 20, 56
+  spawn ghost at 160, 56
+end
+
+every tick
+  if button left then move lantern left 2
+  if button right then move lantern right 2
+  if button up then move lantern up 2
+  if button down then move lantern down 2
+  if distance lantern to ghost < 40
+    set lantern.color to 17
+  else
+    set lantern.color to 15
+  end
+end
