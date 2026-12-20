@@ -1,0 +1,82 @@
+[
+  {
+    "file": "01-hello.gloam",
+    "name": "Hello, GLOAM"
+  },
+  {
+    "file": "02-move.gloam",
+    "name": "Move around"
+  },
+  {
+    "file": "03-coins.gloam",
+    "name": "Catch coins"
+  },
+  {
+    "file": "04-lives.gloam",
+    "name": "Don't get caught"
+  },
+  {
+    "file": "05-shoot.gloam",
+    "name": "Pew pew"
+  },
+  {
+    "file": "06-waves.gloam",
+    "name": "Bat waves"
+  },
+  {
+    "file": "07-for-each.gloam",
+    "name": "Ghost party"
+  },
+  {
+    "file": "08-repeat.gloam",
+    "name": "A row of pumpkins"
+  },
+  {
+    "file": "09-while.gloam",
+    "name": "Keep it full"
+  },
+  {
+    "file": "10-if-else.gloam",
+    "name": "Report card"
+  },
+  {
+    "file": "11-wait.gloam",
+    "name": "Countdown"
+  },
+  {
+    "file": "12-to-block.gloam",
+    "name": "Make your own instruction"
+  },
+  {
+    "file": "13-write.gloam",
+    "name": "Clock"
+  },
+  {
+    "file": "14-random.gloam",
+    "name": "Disco"
+  },
+  {
+    "file": "15-distance.gloam",
+    "name": "Getting warmer"
+  },
+  {
+    "file": "16-bounce.gloam",
+    "name": "Bouncy"
+  },
+  {
+    "file": "17-win.gloam",
+    "name": "Star collector"
+  },
+  {
+    "file": "18-props.gloam",
+    "name": "Each ghost has its own speed"
+  },
+  {
+    "file": "19-sounds.json",
+    "name": "Sound board"
+  },
+  {
+    "file": "20-hide.gloam",
+    "name": "Now you see me"
+  }
+]

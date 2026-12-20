@@ -1,0 +1,22 @@
+# Don't get caught
+# A ghost chases you. Three hits and it's over.
+when start
+  set lives to 3
+  spawn hero at 88, 100
+  spawn ghost at 0, 10
+end
+
+every tick
+  if button left then move hero left 2
+  if button right then move hero right 2
+  if button up then move hero up 2
+  if button down then move hero down 2
+  move ghost toward hero 1
+end
+
+when hero touches ghost
+  change lives by -1
+  play sound "ouch"
+  move other to 0, 10
+  if lives is 0 then game over
+end

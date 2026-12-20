@@ -1,0 +1,36 @@
+# Bat waves
+# Bats swoop down every second. Shoot them before they land.
+when start
+  set score to 0
+  set lives to 3
+  spawn ship at 88, 108
+end
+
+every tick
+  if button left then move ship left 3
+  if button right then move ship right 3
+end
+
+every 1 seconds
+  spawn bat at random 0 to 176, -16 going down 1
+end
+
+when button a
+  spawn bullet at ship.x + 6, ship.y going up 5
+  set last.w to 4
+end
+
+when bullet touches bat
+  remove it
+  remove other
+  change score by 5
+  play sound "boom"
+end
+
+when bat leaves screen
+  if it.y > 100
+    change lives by -1
+    if lives is 0 then game over
+  end
+  remove it
+end

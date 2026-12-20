@@ -1,0 +1,23 @@
+# Star collector
+# Grab all five stars to win.
+when start
+  set score to 0
+  spawn hero at 88, 100
+  repeat 5 times
+    spawn star at random 0 to 176, random 10 to 70
+  end
+end
+
+every tick
+  if button left then move hero left 3
+  if button right then move hero right 3
+  if button up then move hero up 3
+  if button down then move hero down 3
+end
+
+when hero touches star
+  remove other
+  change score by 20
+  play sound "coin"
+  if count star is 0 then you win
+end

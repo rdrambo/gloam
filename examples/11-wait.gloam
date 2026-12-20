@@ -1,0 +1,12 @@
+# Countdown
+# wait pauses just this event, not the whole game.
+when start
+  say "3"
+  wait 1
+  say "2"
+  wait 1
+  say "1"
+  wait 1
+  say "go!"
+  set started to yes
+end

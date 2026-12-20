@@ -1,0 +1,12 @@
+# Bouncy
+# A ball drifts on its own (dx and dy) and flips direction at the walls.
+when start
+  spawn ball at 20, 20
+  set ball.dx to 2
+  set ball.dy to 1.5
+end
+
+every tick
+  if ball.x < 0 or ball.x > 176 then set ball.dx to 0 - ball.dx
+  if ball.y < 0 or ball.y > 112 then set ball.dy to 0 - ball.dy
+end

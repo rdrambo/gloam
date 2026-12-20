@@ -1,0 +1,19 @@
+# Keep it full
+# Whenever there are fewer than 5 fireflies, add more.
+when start
+  spawn hero at 88, 100
+end
+
+every tick
+  if button left then move hero left 2
+  if button right then move hero right 2
+  if button up then move hero up 2
+  if button down then move hero down 2
+  repeat while count firefly < 5
+    spawn firefly at random 0 to 176, random 0 to 112
+  end
+end
+
+when hero touches firefly
+  remove other
+end

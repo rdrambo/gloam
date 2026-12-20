@@ -1,0 +1,23 @@
+# Pew pew
+# Press A to shoot. Bullets vanish when they leave the screen.
+when start
+  set shots to 0
+  spawn ship at 88, 108
+end
+
+every tick
+  if button left then move ship left 3
+  if button right then move ship right 3
+end
+
+when button a
+  spawn bullet at ship.x, ship.y - 8 going up 5
+  set last.w to 4
+  set last.h to 6
+  change shots by 1
+  play sound "shoot"
+end
+
+when bullet leaves screen
+  remove it
+end

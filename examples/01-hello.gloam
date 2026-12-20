@@ -1,0 +1,6 @@
+# Hello, GLOAM
+# The smallest game: set a color and say something.
+when start
+  set background to 3
+  say "hello, gloam!"
+end

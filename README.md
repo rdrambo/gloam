@@ -1,3 +1,54 @@
 # GLOAM
 
-A tiny made-up arcade console with its own beginner language.
+A tiny made-up arcade console that glows at dusk, with its own beginner language. Built so Spencer can play games, open them up, change a number, and see the game change.
+
+```
+when start
+  set lives to 3
+  spawn hero at 88, 100
+end
+
+every tick
+  if button left then move hero left 2
+  if button right then move hero right 2
+end
+```
+
+## Try it
+
+Once GitHub Pages is on, the player is at the repo's Pages address. Locally:
+
+```
+npm run serve
+```
+
+Then open http://localhost:8000. (It needs a web server; opening `index.html` as a file won't load the examples.)
+
+Controls: arrows or WASD, Z = A, X = B, Enter = START. On a phone, on-screen buttons appear.
+
+## Run the tests
+
+```
+npm test
+```
+
+Node 20 or newer. No dependencies.
+
+## What's where
+
+| Path | What |
+|---|---|
+| `docs/plan.md` | the full build plan, phases 1-6 |
+| `docs/machine-spec.md` | the machine: screen, palette, sprites, sound, input, carts |
+| `docs/language-spec.md` | the language, every instruction, the friendly errors |
+| `docs/decisions.md` | every choice the specs didn't settle |
+| `src/lang/` | tokenizer, parser, error messages |
+| `src/machine/` | the machine: interpreter, palette, font, sounds |
+| `src/render/` | drawing (headless raster + canvas) |
+| `src/sound/`, `src/input/` | Web Audio and controls |
+| `examples/` | 20 short example programs |
+| `test/` | the test suite |
+
+## Status
+
+Phases 1 and 2 are done: specs, interpreter, emulator core, 20 examples, tests. Next is phase 3 (editors), then the ten launch games. See `docs/plan.md`.

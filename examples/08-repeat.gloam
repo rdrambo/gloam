@@ -1,0 +1,9 @@
+# A row of pumpkins
+# repeat runs the same lines again and again.
+when start
+  set x to 8
+  repeat 10 times
+    spawn pumpkin at x, 40
+    change x by 18
+  end
+end

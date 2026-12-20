@@ -1,0 +1,16 @@
+# Each ghost has its own speed
+# Things can carry any value you give them.
+when start
+  spawn hero at 88, 100
+  repeat 3 times
+    spawn ghost at random 0 to 176, 0
+    set last.speed to random 1 to 3
+  end
+end
+
+every tick
+  for each ghost
+    move it down it.speed
+    if it.y > 128 then move it to random 0 to 176, -16
+  end
+end
