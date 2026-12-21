@@ -13,6 +13,8 @@ import { createMapEditor } from './ui/map.js';
 import { createSoundEditor } from './ui/sounds.js';
 import { createCardsPanel } from './ui/cards.js';
 import { createPlayPanel } from './ui/play.js';
+import { createCartsPanel, openPicture } from './ui/carts.js';
+import { linkToCart } from './carts/link.js';
 import { createAttract, pressedNow } from './player/attract.js';
 import { GAMES } from '../games/index.js';
 import { BOTS } from '../games/bots.js';
@@ -141,6 +143,31 @@ addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); $('#runBtn').click(); }
 });
 
+// A link like index.html#cart=... opens that game. Then the address is tidied so a refresh keeps your edits.
+async function cartFromLink() {
+  if (!location.hash.includes('cart=')) return null;
+  try {
+    const c = await linkToCart(location.hash);
+    history.replaceState(null, '', location.pathname + location.search);
+    return c;
+  } catch (e) {
+    $('#status').textContent = e.friendly || "That link's cart is broken.";
+    $('#status').className = 'error';
+    return null;
+  }
+}
+
+// Drop a picture cart on the game screen to load it.
+const box = $('.screenbox');
+box.addEventListener('dragover', (e) => { e.preventDefault(); box.classList.add('drop'); });
+box.addEventListener('dragleave', () => box.classList.remove('drop'));
+box.addEventListener('drop', (e) => {
+  e.preventDefault();
+  box.classList.remove('drop');
+  const f = e.dataTransfer.files[0];
+  if (f) openPicture(app, f, (t) => { $('#status').textContent = t; $('#status').className = 'error'; });
+});
+
 async function fetchJson(url) { return (await fetch(url)).json(); }
 
 async function loadEntry(entry) {
@@ -218,11 +245,14 @@ async function init() {
   createMapEditor(app, $('#panel-map'));
   createSoundEditor(app, $('#panel-sounds'));
   createCardsPanel(app, $('#panel-cards'));
+  createCartsPanel(app, $('#panel-carts'));
   const entries = await initPicker();
   const saved = storage.get(WORKBENCH);
   let first = null;
   try { first = saved && JSON.parse(saved); } catch { first = null; }
-  if (first) { app.load(first); dirty = true; }
+  const linked = await cartFromLink();
+  if (linked) { app.load(linked); dirty = false; }
+  else if (first) { app.load(first); dirty = true; }
   else app.load(await loadEntry(entries[0]));
   setTab('play');
   requestAnimationFrame(frame);

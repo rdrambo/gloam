@@ -10,7 +10,8 @@ export function createPlayPanel(app, root) {
   root.append(
     h('div.row', { style: 'margin-bottom:10px' },
       h('button', { onclick: () => app.run() }, 'Restart'),
-      h('button', { onclick: () => app.show('code') }, 'Peek at the code')),
+      h('button', { onclick: () => app.show('code') }, 'Peek at the code'),
+      h('a.button', { href: 'manual.html', target: '_blank' }, 'Read the manual')),
     about, scores, tweaks,
   );
 

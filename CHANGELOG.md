@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 - phase 5, manual and cartridges
+
+- Link carts: Carts > Copy a link packs the whole game into a web address. Opening it loads the game, ready to play.
+- Picture carts: Carts > Save as a picture makes a PNG of a cartridge with the game's name and a frame on the label, and the game hidden in its pixels. Drop it on the screen, or use Open a picture, to load it.
+- My carts: save carts on the device, then open, share or remove them.
+- The manual: `manual.html`, the GLOAM Gazette. A welcome, five lessons, three type-in games with Play it now links, and ideas for what to make next.
+- Tests: every launch game and example comes back from a link and from a picture exactly the same; every manual listing runs as printed.
+
 ## 0.4.0 - phase 4, the launch ten
 
 - Ten launch games, easiest first: Firefly jar, Pumpkin breaker, Bat swarm, Crate logic, Lantern maze, Junk orbit, Last light, Scrap fort, Deep dive and The manor. Each is commented in plain words and lists three numbers to try changing.

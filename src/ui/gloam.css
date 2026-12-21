@@ -8,8 +8,8 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--void); color: var(--bone); font: 15px/1.4 var(--mono); min-height: 100vh; }
 button, select, input { font: inherit; color: var(--bone); }
-button, select { background: var(--dusk); border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
-button:hover { background: var(--lavender); }
+button, select, a.button { background: var(--dusk); border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+button:hover, a.button:hover { background: var(--lavender); }
 button:disabled { opacity: .45; cursor: default; }
 button.go { background: var(--lantern); color: var(--void); font-weight: bold; }
 button.on { background: var(--lantern); color: var(--void); }
@@ -44,7 +44,7 @@ body[data-tab="play"] .screenbox { max-width: min(960px, calc((100vh - 230px) * 
 .keys { color: var(--fog); font-size: 12px; margin: 6px 0 0; }
 .panel { display: none; min-width: 0; }
 body[data-tab="play"] #panel-play, body[data-tab="code"] #panel-code, body[data-tab="sprites"] #panel-sprites,
-body[data-tab="map"] #panel-map, body[data-tab="sounds"] #panel-sounds, body[data-tab="cards"] #panel-cards { display: block; }
+body[data-tab="map"] #panel-map, body[data-tab="sounds"] #panel-sounds, body[data-tab="cards"] #panel-cards, body[data-tab="carts"] #panel-carts { display: block; }
 body[data-tab="play"] #panel-play { max-width: 960px; width: 100%; justify-self: center; }
 
 @media (min-width: 980px) {
@@ -152,3 +152,13 @@ button.small { font-size: 12px; padding: 3px 8px; }
 ul.tweaks { margin: 0; padding-left: 18px; }
 ul.tweaks li { margin: 4px 0; }
 ol.scores { margin: 0; padding-left: 24px; font-variant-numeric: tabular-nums; }
+
+/* carts tab */
+#panel-carts .box { margin-bottom: 10px; }
+ul.shelf { list-style: none; margin: 0; padding: 0; }
+ul.shelf li { display: flex; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--night); flex-wrap: wrap; }
+ul.shelf .name { flex: 1; min-width: 120px; font-weight: 600; }
+ul.shelf .when { color: var(--fog); font-size: 12px; }
+.hint.bad { color: #e8553f; }
+.screenbox.drop { outline: 3px dashed #ffd36b; outline-offset: 4px; }
+a.button { color: var(--bone); text-decoration: none; display: inline-block; }

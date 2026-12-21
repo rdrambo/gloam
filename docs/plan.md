@@ -76,7 +76,7 @@ Check: each show me card runs on its own; a game can be built from a blank cart 
 Build the games in order. For each, a scripted bot plays it headless: it must start, be winnable or survivable, never crash, and score within a sensible range.
 Check: all ten pass their bot runs and their three tweaks each change the game as described.
 
-### Phase 5 - manual and cartridges
+### Phase 5 - manual and cartridges (done)
 Link carts and picture carts. The manual as a web page styled like an early 1980s computer magazine (original masthead and art): a welcome, the language in five short lessons, type-in listings for three small games, and a "what will you make?" page.
 Check: a cart saved as a link and as a picture reloads identically; every manual listing runs as typed.
 

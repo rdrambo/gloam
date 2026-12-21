@@ -55,6 +55,18 @@ Every choice the specs didn't settle, and every change after they were frozen, w
 40. **The manor's sparks aim themselves** at the oldest ghost (or the king). Aiming with a d-pad while dodging is hard for a first game, and `move it toward ghost 3` is one line to read.
 41. **Game difficulty is set so the bot wins every seed tested**, then checked by hand for feel. The bots are decent, not perfect, so a game the bot wins comfortably is fair for a kid.
 
+## Phase 5 - manual and cartridges
+
+42. **Links use the browser's own deflate** (CompressionStream), so there's no compression code to ship. The cart goes after `#`, which never reaches a server. The biggest launch game makes a link about 3,900 letters long; that works in every current browser and chat app we know of, but some old ones cut long links. Picture carts are the fallback.
+43. **After opening a link, the address is tidied** (the `#cart=` part removed), so refreshing the page keeps your edits instead of reloading the original.
+44. **Picture carts hide data in the low 2 bits of red, green and blue.** The label still looks right (colors move by 3 at most out of 255) and there's room for about 40 KB of squashed cart. A cart too big for a picture says to share it as a link instead.
+45. **GLOAM writes and reads its own PNGs** (about 100 lines), with no image library. The reader handles every PNG filter so a picture that went through another program still loads if its pixels weren't changed.
+46. **The label shows the game 1.5 seconds in, with nobody pressing anything.** It's always the same picture for the same cart, and most games have something on screen by then.
+47. **My carts is a shelf of up to 50 carts on the device**, saved by name: saving again with the same name replaces it. It lives on a new seventh tab, Carts, with save, link, picture and open picture.
+48. **The manual is its own page**, `manual.html`, styled like an early-80s home computer magazine (the GLOAM Gazette). It's static HTML, so it prints. Its art is drawn from the launch games' own sprites.
+49. **Every program in the manual is tested as printed.** The tests read `manual.html`, pull out every listing, and run it with nobody playing and with buttons mashed.
+50. **Type-in listings use no art**, so they're short enough to type. Things with no sprite show as colored blobs with eyes, which is exactly what a kid typing in a listing will see.
+
 ## Open questions for later phases
 
 - None right now.

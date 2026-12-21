@@ -138,4 +138,8 @@ A cart is one JSON object:
 }
 ```
 
-Only `gloam`, `name` and `code` are required. Sharing as links and picture carts is phase 5.
+Only `gloam`, `name` and `code` are required. Launch games also carry `id`, `about`, `controls`, `teaches` and `tweaks`, which the player uses and the machine ignores.
+
+**Link carts.** The cart's JSON, squashed with deflate and written in URL-safe base64, after `#cart=` at the end of the page's address. Opening the link loads the game.
+
+**Picture carts.** A 224 x 240 PNG that looks like a cartridge, with the cart's name and a frame of the game on the label. The cart is hidden in the lowest 2 bits of every red, green and blue value: the letters `GLOAM1`, the length as 4 bytes, then the deflated JSON. About 40 KB fits, far more than any launch game needs. Resizing or re-saving the picture as a JPEG breaks it.

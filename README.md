@@ -51,9 +51,11 @@ Node 20 or newer. No dependencies.
 | `src/sound/`, `src/input/` | Web Audio and controls |
 | `games/` | the launch ten, their bots, and map helpers |
 | `src/player/` | attract mode (Node can run it) |
+| `src/carts/` | link carts, picture carts (own PNG reader and writer), the My carts shelf |
+| `manual.html` | the manual, styled as a magazine |
 | `examples/` | 20 short example programs |
 | `test/` | the test suite |
 
 ## Status
 
-Phases 1-4 are done: specs, interpreter, emulator core, 20 examples, editors, show me cards, the launch ten with attract mode, tests. Next is phase 5 (manual and cartridges). See `docs/plan.md`.
+Phases 1-5 are done: specs, interpreter, emulator core, 20 examples, editors, show me cards, the launch ten with attract mode, link and picture carts, the manual, tests. Next is phase 6 (polish and report). See `docs/plan.md`.
