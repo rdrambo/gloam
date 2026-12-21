@@ -1,6 +1,6 @@
 # GLOAM build plan
 
-The plan for an unattended Claude Code run. Phases 1 and 2 are done; start at phase 3.
+The plan for an unattended Claude Code run. Phases 1 to 3 are done; start at phase 4.
 
 ## Decisions from the kickoff interview
 
@@ -68,7 +68,7 @@ Machine spec, language spec, 20 example programs, decision log.
 ### Phase 2 - interpreter and emulator core (done)
 Tokenizer, parser, interpreter, renderer, sound, input. Headless Node test suite. A basic player page.
 
-### Phase 3 - editors
+### Phase 3 - editors (done)
 Code, sprite, map and sound editors, plus the show me card library.
 Check: each show me card runs on its own; a game can be built from a blank cart using only the editors.
 

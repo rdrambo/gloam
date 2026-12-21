@@ -26,6 +26,19 @@ Every choice the specs didn't settle, and every change after they were frozen, w
 17. **The phase 2 player page uses a plain text box for code.** The real code, sprite, map and sound editors are phase 3.
 18. **Touch buttons appear on touch screens now**, basic version. Phase 6 polishes them.
 
+## Phase 3 - editors
+
+19. **One page, six tabs** (Play, Code, Sprites, Map, Sounds, Show me). On a wide screen the game stays beside whichever editor is open; on a phone the editor takes the whole screen and Run jumps back to Play.
+20. **The cart being edited autosaves on the device** (the "workbench"). Opening another game asks first if there are unsaved changes. Keeping several carts is the shelf, in phase 5.
+21. **Spawn points are just code.** Placing one adds `spawn KIND at X, Y` to the end of `when start` (making that block if needed). The map shows every `spawn` line that uses plain numbers, and dragging one rewrites its numbers. No new cart field, and the kid can see exactly what the map did.
+22. **Map tiles are drawn in the sprite editor** (an 8 x 8 mode), and "solid" is a checkbox there. One drawing tool to learn instead of two.
+23. **Art, map and sound changes show up in the running game straight away; code changes wait for Run.** Restarting on every pixel would be annoying; running half-typed code would be worse.
+24. **Show me cards are code only** (no sprites), so adding one can never clash with the kid's art. "Add to my code" puts the card at the end with a `# from the show me card ...` note and makes the try-this number glow.
+25. **49 cards, not 40.** Each verb wanted at least three to show a range. They live in `src/cards/cards.js` so Node tests run every one.
+26. **The note keyboard runs C3 to C6** and opens at C4. Low notes are for spooky music; most effects live around C5.
+27. **One Undo for the editors** (a whole pen stroke or drag is one step). Typing in the code box uses the browser's own undo, so a sentence isn't 40 separate steps.
+28. **Code is checked while you type**, after a short pause, and the error line turns red before you even press Run.
+
 ## Open questions for later phases
 
 - **Scrolling.** The map is exactly one screen and there's no camera. Launch game 9 (Deep dive) is a side-scroller. Phase 4 should either add a `camera` (log it here) or rework Deep dive as single-screen.

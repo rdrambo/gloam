@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 - phase 3, editors
+
+- New app page with tabs: Play, Code, Sprites, Map, Sounds and Show me. The cart you're working on saves itself.
+- Code editor: syntax colors, line numbers, live error checking with the bad line marked, auto-indent, Tab, Ctrl+Enter to run.
+- Sprite editor: 16 x 16 sprites and 8 x 8 map tiles, the 24 colors plus see-through, pen, fill, flip, turn, nudge, copy, solid tiles.
+- Map editor: paint, fill, wall round the edge, and spawn points that write `spawn` lines into `when start` (drag to move, right-click or long press to remove).
+- Sound editor: four voices, a C3-C6 keyboard to tap notes, rest, longer, take back, sound effects and music.
+- Show me: 49 tiny working programs in 11 groups, each with a live 10-second preview and one glowing number to try changing.
+- Tests: every card runs on its own; a game is built from a blank cart using only editor steps.
+
 ## 0.2.0 - phases 1 and 2
 
 - Machine spec and language spec written and frozen (`docs/`).
