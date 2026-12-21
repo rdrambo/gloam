@@ -68,6 +68,7 @@ Everything that moves is a **thing**. A thing has a **kind** (its name, like `he
 | `look` | which sprite it shows | its kind name |
 | `color` | color used when it has no sprite | picked from its kind name |
 | `visible` | shown or hidden | yes |
+| `glow` | light radius in pixels; if any thing glows, everything outside the light is dark | 0 |
 
 A game can add any other value to a thing (`set it.speed to 3`).
 
@@ -116,7 +117,7 @@ Music plays on voice 4 and loops until `stop music`. Effects take the first free
 ## Game states
 
 - **running** - events fire, things move.
-- **game over** / **you win** - everything freezes, a banner shows the final score, START restarts the cart. The best score for each cart is kept on the device.
+- **game over** / **you win** - everything freezes, a banner shows the final score, START restarts the cart. The top 5 scores for each cart are kept on the device, and the banner says when you made the table.
 - **error** - the game stops and shows a friendly message pointing at the line.
 
 ## Carts

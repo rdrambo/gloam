@@ -41,7 +41,7 @@ export function compact(cart) {
   if (c.map.some((r) => /[^.]/.test(r))) out.map = c.map;
   if (Object.keys(c.sounds).length) out.sounds = c.sounds;
   if (Object.keys(c.music).length) out.music = c.music;
-  for (const k of ['tweaks', 'about', 'controls']) if (cart && cart[k] !== undefined) out[k] = cart[k];
+  for (const k of ['id', 'tweaks', 'about', 'controls', 'teaches']) if (cart && cart[k] !== undefined) out[k] = cart[k];
   return out;
 }
 

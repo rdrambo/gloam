@@ -49,9 +49,11 @@ Node 20 or newer. No dependencies.
 | `src/cards/` | the show me cards |
 | `src/ui/` | the browser editors (thin) and the stylesheet |
 | `src/sound/`, `src/input/` | Web Audio and controls |
+| `games/` | the launch ten, their bots, and map helpers |
+| `src/player/` | attract mode (Node can run it) |
 | `examples/` | 20 short example programs |
 | `test/` | the test suite |
 
 ## Status
 
-Phases 1-3 are done: specs, interpreter, emulator core, 20 examples, editors, show me cards, tests. Next is phase 4 (the launch ten). See `docs/plan.md`.
+Phases 1-4 are done: specs, interpreter, emulator core, 20 examples, editors, show me cards, the launch ten with attract mode, tests. Next is phase 5 (manual and cartridges). See `docs/plan.md`.

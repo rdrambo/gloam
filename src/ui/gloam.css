@@ -144,3 +144,11 @@ body[data-tab="play"] #panel-play { max-width: 960px; width: 100%; justify-self:
 .scores td { padding: 2px 6px; }
 .scores td:first-child { color: var(--fog); width: 2em; }
 .scores tr.me td { color: var(--lantern); }
+
+/* play panel: high scores and things to try */
+#panel-play .box { margin-bottom: 10px; }
+#panel-play h3 { margin: 0 0 6px; font-size: 15px; }
+button.small { font-size: 12px; padding: 3px 8px; }
+ul.tweaks { margin: 0; padding-left: 18px; }
+ul.tweaks li { margin: 4px 0; }
+ol.scores { margin: 0; padding-left: 24px; font-variant-numeric: tabular-nums; }

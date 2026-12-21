@@ -72,7 +72,7 @@ Tokenizer, parser, interpreter, renderer, sound, input. Headless Node test suite
 Code, sprite, map and sound editors, plus the show me card library.
 Check: each show me card runs on its own; a game can be built from a blank cart using only the editors.
 
-### Phase 4 - the launch ten
+### Phase 4 - the launch ten (done)
 Build the games in order. For each, a scripted bot plays it headless: it must start, be winnable or survivable, never crash, and score within a sensible range.
 Check: all ten pass their bot runs and their three tweaks each change the game as described.
 

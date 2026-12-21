@@ -13,6 +13,9 @@ import { createMapEditor } from './ui/map.js';
 import { createSoundEditor } from './ui/sounds.js';
 import { createCardsPanel } from './ui/cards.js';
 import { createPlayPanel } from './ui/play.js';
+import { createAttract, pressedNow } from './player/attract.js';
+import { GAMES } from '../games/index.js';
+import { BOTS } from '../games/bots.js';
 
 const WORKBENCH = 'gloam:workbench';
 const storage = {
@@ -29,6 +32,9 @@ let cart = normalize(blankCart());
 let machine = null;
 let lastState = null;
 let dirty = false;
+let show = null;      // attract mode, when a launch game is waiting for a player
+let heldBefore = {};
+let endedFor = 0;     // ticks since the player's game ended
 const undo = [];
 const listeners = { cart: [], run: [], tab: [] };
 
@@ -63,12 +69,13 @@ const app = {
     if (machine) { machine.cart = { ...machine.cart, ...assetsOf(cart) }; machine.loadAssets(); }
   },
   run() { start(); },
+  get attracting() { return Boolean(show); },
   load(newCart, { fresh = true } = {}) {
     cart = normalize(newCart);
     if (fresh) { undo.length = 0; dirty = false; }
     save();
     emit('cart');
-    start();
+    if (canAttract()) startAttract(); else start();
   },
   show(tab) { setTab(tab); },
   get dirty() { return dirty; },
@@ -83,7 +90,23 @@ function emit(ev, ...args) { for (const fn of listeners[ev]) fn(...args); }
 
 function save() { storage.set(WORKBENCH, JSON.stringify(compact(cart))); }
 
+// A launch game that hasn't been changed can play itself while it waits for a player.
+function canAttract() {
+  const g = GAMES.find((x) => x.id === cart.id);
+  return Boolean(g && BOTS[g.id] && g.code === cart.code);
+}
+
+function startAttract() {
+  audio.stopMusic();
+  show = createAttract(compact(cart), BOTS[cart.id], { storage, seed: (Math.random() * 2 ** 31) | 0 });
+  machine = show.machine;
+  showStatus();
+  emit('run', machine);
+}
+
 function start() {
+  show = null;
+  endedFor = 0;
   audio.stopMusic();
   machine = new Machine(compact(cart), { storage, seed: (Math.random() * 2 ** 31) | 0 });
   showStatus();
@@ -121,6 +144,7 @@ addEventListener('keydown', (e) => {
 async function fetchJson(url) { return (await fetch(url)).json(); }
 
 async function loadEntry(entry) {
+  if (entry.cart) return JSON.parse(JSON.stringify(entry.cart));
   const raw = await (await fetch(entry.path)).text();
   return entry.path.endsWith('.json') ? JSON.parse(raw) : { gloam: 1, name: entry.name, code: raw };
 }
@@ -129,6 +153,7 @@ async function initPicker() {
   const pick = $('#pick');
   const groups = [];
   const examples = await fetchJson('examples/index.json');
+  groups.push({ label: 'Launch games', items: GAMES.map((g) => ({ name: g.name, cart: g })) });
   groups.push({ label: 'Examples', items: examples.map((e) => ({ name: e.name, path: `examples/${e.file}` })) });
   pick.append(h('option', { value: '' }, 'Open...'));
   pick.append(h('option', { value: 'new' }, 'New blank cart'));
@@ -157,9 +182,21 @@ function frame(now) {
   acc += Math.min(250, now - prev);
   prev = now;
   while (acc >= TICK_MS) {
-    if (machine) {
-      machine.setButtons(input.read());
+    const held = input.read();
+    const fresh = pressedNow(held, heldBefore);
+    heldBefore = held;
+    if (show) {
+      show.step();
+      machine = show.machine;
+      if (fresh) { audio.unlock(); start(); }
+    } else if (machine) {
+      machine.setButtons(held);
       machine.step();
+      // a finished launch game goes back to attract mode after a few quiet seconds
+      if (machine.state === 'over' || machine.state === 'won') {
+        endedFor = fresh ? 0 : endedFor + 1;
+        if (endedFor > 5 * TICKS_PER_SECOND && canAttract()) startAttract();
+      }
       for (const o of machine.out) {
         if (o.type === 'sound') audio.sound(o.def);
         if (o.type === 'music') audio.music(o.def);
@@ -169,7 +206,8 @@ function frame(now) {
     }
     acc -= TICK_MS;
   }
-  if (machine) screen.draw(render(machine, buf));
+  if (show) screen.draw(show.draw(buf));
+  else if (machine) screen.draw(render(machine, buf));
   requestAnimationFrame(frame);
 }
 

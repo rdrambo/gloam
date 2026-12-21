@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 - phase 4, the launch ten
+
+- Ten launch games, easiest first: Firefly jar, Pumpkin breaker, Bat swarm, Crate logic, Lantern maze, Junk orbit, Last light, Scrap fort, Deep dive and The manor. Each is commented in plain words and lists three numbers to try changing.
+- Things can glow: `glow` lights a circle round a thing and leaves the rest of the screen dark.
+- High scores: the top 5 for each cart, shown on the Play tab and in attract mode.
+- Attract mode: an unchanged launch game plays itself behind its title and high scores until someone presses a button.
+- Play tab: about, controls, high scores, and a "Try changing" list with "Show me where" buttons.
+- Tests: a bot plays every game on three seeds and must win within a sensible score; every game survives button mashing and nobody playing; every tweak changes its game.
+
 ## 0.3.0 - phase 3, editors
 
 - New app page with tabs: Play, Code, Sprites, Map, Sounds and Show me. The cart you're working on saves itself.
