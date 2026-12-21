@@ -80,7 +80,7 @@ Check: all ten pass their bot runs and their three tweaks each change the game a
 Link carts and picture carts. The manual as a web page styled like an early 1980s computer magazine (original masthead and art): a welcome, the language in five short lessons, type-in listings for three small games, and a "what will you make?" page.
 Check: a cart saved as a link and as a picture reloads identically; every manual listing runs as typed.
 
-### Phase 6 - polish and report
+### Phase 6 - polish and report (done)
 Phone pass (touch controls, layout, sound unlock), desktop pass, performance pass. Then a report: what got built, what to try first, anything left rough, the decision log summary, and 10 game ideas sized for a kid and an adult to build together in one sitting.
 
 ## Done means

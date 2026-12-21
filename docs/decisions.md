@@ -67,6 +67,14 @@ Every choice the specs didn't settle, and every change after they were frozen, w
 49. **Every program in the manual is tested as printed.** The tests read `manual.html`, pull out every listing, and run it with nobody playing and with buttons mashed.
 50. **Type-in listings use no art**, so they're short enough to type. Things with no sprite show as colored blobs with eyes, which is exactly what a kid typing in a listing will see.
 
+## Phase 6 - polish
+
+51. **A quick tap counts even if it starts and ends between two ticks.** The machine reads buttons 30 times a second, and a fast tap on a phone (or a quick key press) was being missed, so pressing A didn't start a game from attract mode.
+52. **Phones held sideways get the d-pad on the left and A, B and START on the right**, with a shorter header, so the screen and buttons fit with no scrolling. Only on touch screens under 520 pixels tall.
+53. **The screen only redraws when the game ticks**, not on every display refresh. On a 120 Hz phone that halves the drawing work.
+54. **Every tap and key press tries to unlock sound**, and the first one plays a silent blip. Some phones ignore the very first touch.
+55. **The report lives in `docs/report.md`**, with the ten one-sitting game ideas at the end.
+
 ## Open questions for later phases
 
 - None right now.

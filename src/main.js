@@ -28,6 +28,8 @@ const storage = {
 const screen = createScreen($('#screen'));
 const audio = createAudio();
 const input = createInput({ touchRoot: $('#pad'), onFirstInput: () => audio.unlock() });
+// Every tap or key press may unlock sound: phones need a real touch, and the first one may not count.
+for (const ev of ['pointerup', 'touchend', 'keydown']) addEventListener(ev, () => audio.unlock(), { passive: true });
 const buf = createBuffer();
 
 let cart = normalize(blankCart());
@@ -57,6 +59,7 @@ const app = {
     dirty = true;
     save();
     if (live && machine) { machine.cart = { ...machine.cart, ...assetsOf(cart) }; machine.loadAssets(); }
+    needsDraw = true;
     if (!quiet) emit('cart');
   },
   setCode(code) {
@@ -204,10 +207,12 @@ async function initPicker() {
 
 // ---------- the loop: fixed 30 ticks a second, whatever the screen's refresh rate ----------
 let acc = 0, prev = performance.now();
+let needsDraw = true;
 const TICK_MS = 1000 / TICKS_PER_SECOND;
 function frame(now) {
   acc += Math.min(250, now - prev);
   prev = now;
+  let ticked = false;
   while (acc >= TICK_MS) {
     const held = input.read();
     const fresh = pressedNow(held, heldBefore);
@@ -232,9 +237,14 @@ function frame(now) {
       if (machine.state !== lastState || machine.warnings.length) { showStatus(); emit('run', machine); }
     }
     acc -= TICK_MS;
+    ticked = true;
   }
-  if (show) screen.draw(show.draw(buf));
-  else if (machine) screen.draw(render(machine, buf));
+  // only redraw when something moved: a 120 Hz screen would otherwise draw every frame twice
+  if (ticked || needsDraw) {
+    needsDraw = false;
+    if (show) screen.draw(show.draw(buf));
+    else if (machine) screen.draw(render(machine, buf));
+  }
   requestAnimationFrame(frame);
 }
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 - phase 6, polish and report
+
+- Phones: quick taps always register, the touch pad sits beside the screen when the phone is sideways, a tighter header on narrow screens, the START button label fits, and sound unlocks more reliably.
+- Speed: the screen only redraws when the game ticks.
+- `docs/report.md`: what got built, what to try first, rough edges, the decision log in short, and ten games to build together in one sitting.
+
 ## 0.5.0 - phase 5, manual and cartridges
 
 - Link carts: Carts > Copy a link packs the whole game into a web address. Opening it loads the game, ready to play.

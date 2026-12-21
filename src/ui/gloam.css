@@ -64,7 +64,7 @@ body[data-tab="play"] #panel-play { max-width: 960px; width: 100%; justify-self:
 #pad [data-btn] { background: var(--dusk); border-radius: 12px; display: grid; place-items: center; font-weight: bold; font-size: 20px; }
 .face [data-btn] { width: 66px; height: 66px; border-radius: 50% !important; }
 .face [data-btn="a"] { background: var(--ember); }
-.face [data-btn="start"] { width: 52px; height: 30px; border-radius: 15px !important; font-size: 10px; align-self: flex-end; }
+#pad .face [data-btn="start"] { width: 52px; height: 30px; border-radius: 15px !important; font-size: 10px; align-self: flex-end; }
 #pad .down { background: var(--lantern) !important; color: var(--void); }
 @media (pointer: coarse) { #pad { display: flex; } .keys { display: none; } }
 
@@ -162,3 +162,27 @@ ul.shelf .when { color: var(--fog); font-size: 12px; }
 .hint.bad { color: #e8553f; }
 .screenbox.drop { outline: 3px dashed #ffd36b; outline-offset: 4px; }
 a.button { color: var(--bone); text-decoration: none; display: inline-block; }
+
+/* phone held sideways: d-pad on the left, buttons on the right, screen in the middle */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  body[data-tab="play"] .screenbox { max-width: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "dpad screen face" "dpad run face"; align-items: center; gap: 0 14px; }
+  body[data-tab="play"] #screen { grid-area: screen; width: auto; height: calc(100svh - 100px); max-width: 100%; justify-self: center; }
+  .top { flex-wrap: nowrap; padding: 6px 10px; gap: 6px; }
+  .top h1 { display: none; }
+  #cartName, #pick { width: 110px; min-width: 0; padding: 4px 6px; }
+  .tabs { flex-wrap: nowrap; }
+  .tabs button { padding: 5px 7px; font-size: 13px; }
+  .runbar { margin-top: 4px; }
+  body[data-tab="play"] .runbar { grid-area: run; justify-content: center; }
+  body[data-tab="play"] #pad { display: contents; }
+  body[data-tab="play"] .dpad { grid-area: dpad; }
+  body[data-tab="play"] .face { grid-area: face; flex-direction: column-reverse; }
+  body[data-tab="play"] #pad .face [data-btn="start"] { align-self: center; }
+}
+
+/* narrow phones: a tighter header */
+@media (max-width: 420px) {
+  .top { padding: 8px; gap: 6px; }
+  .tabs { margin-left: 0; }
+  .tabs button { padding: 6px 9px; font-size: 14px; }
+}

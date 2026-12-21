@@ -58,4 +58,4 @@ Node 20 or newer. No dependencies.
 
 ## Status
 
-Phases 1-5 are done: specs, interpreter, emulator core, 20 examples, editors, show me cards, the launch ten with attract mode, link and picture carts, the manual, tests. Next is phase 6 (polish and report). See `docs/plan.md`.
+All six phases are done. Start with `docs/report.md`: what got built, what to try first, and what's still rough. See `docs/plan.md`.
