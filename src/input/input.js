@@ -8,6 +8,7 @@ const KEYS = {
 export function createInput({ touchRoot, onFirstInput } = {}) {
   const keys = new Set();
   const touch = new Set();
+  const tapped = new Set(); // pressed since the last read, so a quick tap between two ticks still counts
   let first = false;
   const poke = () => { if (!first) { first = true; onFirstInput && onFirstInput(); } };
 
@@ -17,15 +18,16 @@ export function createInput({ touchRoot, onFirstInput } = {}) {
     if (e.target && ['TEXTAREA', 'INPUT', 'SELECT'].includes(e.target.tagName)) return;
     e.preventDefault();
     keys.add(b);
+    tapped.add(b);
     poke();
   });
   addEventListener('keyup', (e) => { const b = KEYS[e.code]; if (b) keys.delete(b); });
-  addEventListener('blur', () => { keys.clear(); touch.clear(); });
+  addEventListener('blur', () => { keys.clear(); touch.clear(); tapped.clear(); });
 
   if (touchRoot) {
     for (const el of touchRoot.querySelectorAll('[data-btn]')) {
       const b = el.dataset.btn;
-      const down = (e) => { e.preventDefault(); touch.add(b); el.classList.add('down'); poke(); };
+      const down = (e) => { e.preventDefault(); touch.add(b); tapped.add(b); el.classList.add('down'); poke(); };
       const up = (e) => { e.preventDefault(); touch.delete(b); el.classList.remove('down'); };
       el.addEventListener('pointerdown', down);
       el.addEventListener('pointerup', up);
@@ -39,6 +41,8 @@ export function createInput({ touchRoot, onFirstInput } = {}) {
       const held = { up: false, down: false, left: false, right: false, a: false, b: false, start: false };
       for (const b of keys) held[b] = true;
       for (const b of touch) held[b] = true;
+      for (const b of tapped) held[b] = true;
+      tapped.clear();
       const pads = (navigator.getGamepads && navigator.getGamepads()) || [];
       for (const p of pads) {
         if (!p) continue;

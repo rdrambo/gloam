@@ -68,6 +68,7 @@ Everything that moves is a **thing**. A thing has a **kind** (its name, like `he
 | `look` | which sprite it shows | its kind name |
 | `color` | color used when it has no sprite | picked from its kind name |
 | `visible` | shown or hidden | yes |
+| `glow` | light radius in pixels; if any thing glows, everything outside the light is dark | 0 |
 
 A game can add any other value to a thing (`set it.speed to 3`).
 
@@ -116,7 +117,7 @@ Music plays on voice 4 and loops until `stop music`. Effects take the first free
 ## Game states
 
 - **running** - events fire, things move.
-- **game over** / **you win** - everything freezes, a banner shows the final score, START restarts the cart. The best score for each cart is kept on the device.
+- **game over** / **you win** - everything freezes, a banner shows the final score, START restarts the cart. The top 5 scores for each cart are kept on the device, and the banner says when you made the table.
 - **error** - the game stops and shows a friendly message pointing at the line.
 
 ## Carts
@@ -137,4 +138,8 @@ A cart is one JSON object:
 }
 ```
 
-Only `gloam`, `name` and `code` are required. Sharing as links and picture carts is phase 5.
+Only `gloam`, `name` and `code` are required. Launch games also carry `id`, `about`, `controls`, `teaches` and `tweaks`, which the player uses and the machine ignores.
+
+**Link carts.** The cart's JSON, squashed with deflate and written in URL-safe base64, after `#cart=` at the end of the page's address. Opening the link loads the game.
+
+**Picture carts.** A 224 x 240 PNG that looks like a cartridge, with the cart's name and a frame of the game on the label. The cart is hidden in the lowest 2 bits of every red, green and blue value: the letters `GLOAM1`, the length as 4 bytes, then the deflated JSON. About 40 KB fits, far more than any launch game needs. Resizing or re-saving the picture as a JPEG breaks it.

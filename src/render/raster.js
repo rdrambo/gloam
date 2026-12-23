@@ -66,6 +66,51 @@ function placeholder(buf, t) {
   }
 }
 
+// Each color one step darker, for the soft edge of a glow.
+export const SHADE = [0, 0, 1, 2, 3, 4, 7, 8, 2, 1, 9, 10, 13, 14, 9, 16, 21, 18, 19, 1, 19, 20, 18, 10];
+const EDGE = 8; // pixels of half-light round each glow
+
+// When anything glows, only what's inside a glow can be seen.
+function darken(buf, lights) {
+  const ls = lights.map((t) => ({ cx: t.x + t.w / 2, cy: t.y + t.h / 2, r2: t.glow * t.glow, e2: (t.glow + EDGE) * (t.glow + EDGE) }));
+  for (let y = 0; y < SCREEN_H; y++) {
+    for (let x = 0; x < SCREEN_W; x++) {
+      let lit = 0; // 0 dark, 1 edge, 2 lit
+      for (const l of ls) {
+        const d2 = (x + 0.5 - l.cx) ** 2 + (y + 0.5 - l.cy) ** 2;
+        if (d2 <= l.r2) { lit = 2; break; }
+        if (d2 <= l.e2) lit = 1;
+      }
+      const i = y * SCREEN_W + x;
+      if (lit === 0) buf[i] = 0;
+      else if (lit === 1) buf[i] = SHADE[buf[i]];
+    }
+  }
+}
+
+// The table under the game's title in attract mode: big title, PRESS START, top scores.
+export function attract(buf, title, scores, tick) {
+  const T = String(title).toUpperCase();
+  const scale = textWidth(T, 2) <= SCREEN_W - 8 ? 2 : 1;
+  rect(buf, 0, 14, SCREEN_W, 20, 0);
+  centered(buf, T, scale === 2 ? 19 : 22, 15, scale);
+  if (Math.floor(tick / 15) % 2 === 0) {
+    rect(buf, 56, 98, 80, 11, 0);
+    centered(buf, 'PRESS START', 101, 6, 1);
+  }
+  if (scores && scores.length) {
+    const h = scores.length * 7 + 12;
+    rect(buf, 52, 40, 88, h, 0);
+    centered(buf, 'HIGH SCORES', 43, 22, 1);
+    scores.forEach((s, i) => {
+      text(buf, `${i + 1}.`, 64, 52 + i * 7, 7);
+      const v = String(s);
+      text(buf, v, 128 - textWidth(v), 52 + i * 7, 6);
+    });
+  }
+  return buf;
+}
+
 export function render(m, buf = createBuffer()) {
   const bg = m.vars.get('background');
   buf.fill(typeof bg === 'number' ? bg : 1);
@@ -86,6 +131,9 @@ export function render(m, buf = createBuffer()) {
     if (spr) image(buf, spr, 16, Math.round(t.x), Math.round(t.y));
     else placeholder(buf, t);
   }
+
+  const lights = m.things.filter((t) => t.alive && t.visible && t.glow > 0);
+  if (lights.length) darken(buf, lights);
 
   for (const w of m.writes) text(buf, w.text, w.x, w.y, w.color);
 
@@ -113,6 +161,7 @@ export function render(m, buf = createBuffer()) {
     centered(buf, m.state === 'won' ? 'YOU WIN!' : 'GAME OVER', 42, m.state === 'won' ? 12 : 17, 3);
     if (m.vars.has('score')) centered(buf, `SCORE ${m.vars.get('score')}   BEST ${m.best}`, 66, 15, 1);
     if (m.newBest) centered(buf, 'NEW HIGH SCORE!', 74, 22, 1);
+    else if (m.place) centered(buf, `NUMBER ${m.place} ON THE TABLE!`, 74, 22, 1);
     centered(buf, 'PRESS START', 84, 6, 1);
   }
 

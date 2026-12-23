@@ -6,6 +6,7 @@ const TICK = 1 / TICKS_PER_SECOND;
 
 export function createAudio() {
   let ac = null;
+  let unlocked = false;
   let noiseBuf = null;
   const effectFree = [0, 0, 0]; // time each effect voice is free again
   let musicTimer = null;
@@ -76,7 +77,19 @@ export function createAudio() {
   }
 
   return {
-    unlock() { const c = ensure(); if (c && c.state === 'suspended') c.resume(); },
+    // Phones only allow sound after a tap. Call this from any tap or key press.
+    unlock() {
+      const c = ensure();
+      if (!c) return;
+      if (c.state === 'suspended') c.resume();
+      if (!unlocked) {
+        unlocked = true;
+        const src = c.createBufferSource(); // a silent blip wakes up older iPhones
+        src.buffer = c.createBuffer(1, 1, 22050);
+        src.connect(c.destination);
+        src.start(0);
+      }
+    },
     sound(def) {
       if (!ensure()) return;
       const now = ac.currentTime;

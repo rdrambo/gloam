@@ -1,6 +1,6 @@
 {
   "name": "gloam",
-  "version": "0.2.0",
+  "version": "0.6.0",
   "private": true,
   "description": "GLOAM - a tiny made-up arcade console with its own beginner language",
   "type": "module",

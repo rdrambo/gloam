@@ -26,6 +26,55 @@ Every choice the specs didn't settle, and every change after they were frozen, w
 17. **The phase 2 player page uses a plain text box for code.** The real code, sprite, map and sound editors are phase 3.
 18. **Touch buttons appear on touch screens now**, basic version. Phase 6 polishes them.
 
+## Phase 3 - editors
+
+19. **One page, six tabs** (Play, Code, Sprites, Map, Sounds, Show me). On a wide screen the game stays beside whichever editor is open; on a phone the editor takes the whole screen and Run jumps back to Play.
+20. **The cart being edited autosaves on the device** (the "workbench"). Opening another game asks first if there are unsaved changes. Keeping several carts is the shelf, in phase 5.
+21. **Spawn points are just code.** Placing one adds `spawn KIND at X, Y` to the end of `when start` (making that block if needed). The map shows every `spawn` line that uses plain numbers, and dragging one rewrites its numbers. No new cart field, and the kid can see exactly what the map did.
+22. **Map tiles are drawn in the sprite editor** (an 8 x 8 mode), and "solid" is a checkbox there. One drawing tool to learn instead of two.
+23. **Art, map and sound changes show up in the running game straight away; code changes wait for Run.** Restarting on every pixel would be annoying; running half-typed code would be worse.
+24. **Show me cards are code only** (no sprites), so adding one can never clash with the kid's art. "Add to my code" puts the card at the end with a `# from the show me card ...` note and makes the try-this number glow.
+25. **49 cards, not 40.** Each verb wanted at least three to show a range. They live in `src/cards/cards.js` so Node tests run every one.
+26. **The note keyboard runs C3 to C6** and opens at C4. Low notes are for spooky music; most effects live around C5.
+27. **One Undo for the editors** (a whole pen stroke or drag is one step). Typing in the code box uses the browser's own undo, so a sentence isn't 40 separate steps.
+28. **Code is checked while you type**, after a short pause, and the error line turns red before you even press Run.
+
+## Phase 4 - the launch ten
+
+29. **Things can glow (spec change).** A new built-in value, `glow`, default 0. If any thing on screen has `glow` above 0, the screen goes dark except within `glow` pixels of each glowing thing, with a dim band at the edge. Four of the ten games are about light (fireflies, a lantern, a campfire, a sub going deep), and faking that with big black sprites would have been far harder for a kid to change. Added to the machine spec's thing table and the language spec's list of built-in values. `glow` is not a new word: it's a value name like `look`.
+30. **Top 5 scores for each cart (spec change).** The machine already kept the best score; now it keeps a table of the top 5 on the device, and the end banner says "NUMBER 3 ON THE TABLE!" when you get on it. Attract mode shows the table. No initials: typing three letters with a d-pad is fiddly, and a family shares one device anyway. The machine spec's game states line now says "top 5".
+31. **No scrolling.** Closes the phase 3 open question. Deep dive is one screen: the world drifts up past the sub, and the depth meter counts down to the wreck. A camera would have added words to the language for one game.
+32. **The launch games are ES modules** (`games/*.js`), each exporting one cart. Node tests and the browser import the same file, with no build step. The art is written as rows of palette characters right in the file.
+33. **Bots are plain JS**, one per game in `games/bots.js`. A bot reads the machine like a player reads the screen and returns buttons. The tests use them to prove each game is winnable, and attract mode uses them to play.
+34. **Each game has three tweaks** stored with the cart: which line, which number, what to try. The Play tab lists them with a "Show me where" button that jumps to the number in the code. Tests check each tweak still finds its number and changes the game.
+35. **Attract mode only runs for launch games you haven't changed.** A bot written for the original code may walk into walls in a remixed one. The bot's own scores never go on the table.
+36. **A finished launch game goes back to attract mode after 5 quiet seconds**, like an arcade cabinet. Any fresh button press starts a game.
+37. **Small hit boxes sit in the top-left of the sprite.** The hit box is anchored at x, y like the sprite, so a 12 x 12 hero is drawn in the top-left 12 x 12 of its 16 x 16 sprite. All ten games follow this.
+38. **Last light has no lives.** Getting caught by the eyes drops your sticks and sends you back to the fire. The danger is the fire going out, and two ways to lose felt like too much for game 7.
+39. **The manor's rooms are code, not maps.** Every room shares one map (walls and four doorways); `to room_1` ... `to room_9` spawn that room's furniture, keys and ghosts, and edge rooms block their outside doorways with wall blocks. Furniture stops you by stepping you back when you bump it, which the code shows in four lines. Changing the map from code would have needed new words.
+40. **The manor's sparks aim themselves** at the oldest ghost (or the king). Aiming with a d-pad while dodging is hard for a first game, and `move it toward ghost 3` is one line to read.
+41. **Game difficulty is set so the bot wins every seed tested**, then checked by hand for feel. The bots are decent, not perfect, so a game the bot wins comfortably is fair for a kid.
+
+## Phase 5 - manual and cartridges
+
+42. **Links use the browser's own deflate** (CompressionStream), so there's no compression code to ship. The cart goes after `#`, which never reaches a server. The biggest launch game makes a link about 3,900 letters long; that works in every current browser and chat app we know of, but some old ones cut long links. Picture carts are the fallback.
+43. **After opening a link, the address is tidied** (the `#cart=` part removed), so refreshing the page keeps your edits instead of reloading the original.
+44. **Picture carts hide data in the low 2 bits of red, green and blue.** The label still looks right (colors move by 3 at most out of 255) and there's room for about 40 KB of squashed cart. A cart too big for a picture says to share it as a link instead.
+45. **GLOAM writes and reads its own PNGs** (about 100 lines), with no image library. The reader handles every PNG filter so a picture that went through another program still loads if its pixels weren't changed.
+46. **The label shows the game 1.5 seconds in, with nobody pressing anything.** It's always the same picture for the same cart, and most games have something on screen by then.
+47. **My carts is a shelf of up to 50 carts on the device**, saved by name: saving again with the same name replaces it. It lives on a new seventh tab, Carts, with save, link, picture and open picture.
+48. **The manual is its own page**, `manual.html`, styled like an early-80s home computer magazine (the GLOAM Gazette). It's static HTML, so it prints. Its art is drawn from the launch games' own sprites.
+49. **Every program in the manual is tested as printed.** The tests read `manual.html`, pull out every listing, and run it with nobody playing and with buttons mashed.
+50. **Type-in listings use no art**, so they're short enough to type. Things with no sprite show as colored blobs with eyes, which is exactly what a kid typing in a listing will see.
+
+## Phase 6 - polish
+
+51. **A quick tap counts even if it starts and ends between two ticks.** The machine reads buttons 30 times a second, and a fast tap on a phone (or a quick key press) was being missed, so pressing A didn't start a game from attract mode.
+52. **Phones held sideways get the d-pad on the left and A, B and START on the right**, with a shorter header, so the screen and buttons fit with no scrolling. Only on touch screens under 520 pixels tall.
+53. **The screen only redraws when the game ticks**, not on every display refresh. On a 120 Hz phone that halves the drawing work.
+54. **Every tap and key press tries to unlock sound**, and the first one plays a silent blip. Some phones ignore the very first touch.
+55. **The report lives in `docs/report.md`**, with the ten one-sitting game ideas at the end.
+
 ## Open questions for later phases
 
-- **Scrolling.** The map is exactly one screen and there's no camera. Launch game 9 (Deep dive) is a side-scroller. Phase 4 should either add a `camera` (log it here) or rework Deep dive as single-screen.
+- None right now.

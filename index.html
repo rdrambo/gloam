@@ -2,58 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a14">
 <title>GLOAM</title>
-<style>
-  :root { --night: #1b1a33; --void: #0b0a14; --bone: #f2efe6; --lantern: #ffd36b; --dusk: #4a3f8c; --ember: #e8553f; --fog: #8f8aa3; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--void); color: var(--bone); font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace; }
-  main { max-width: 960px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; }
-  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  h1 { margin: 0; font-size: 20px; letter-spacing: 4px; color: var(--lantern); }
-  #title { color: var(--fog); }
-  select, button { font: inherit; background: var(--dusk); color: var(--bone); border: 0; border-radius: 6px; padding: 6px 10px; }
-  button { cursor: pointer; }
-  .stage { display: grid; gap: 12px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
-  canvas { width: 100%; aspect-ratio: 3 / 2; image-rendering: pixelated; background: var(--night); border-radius: 8px; outline: none; display: block; }
-  textarea { width: 100%; height: 100%; min-height: 360px; background: var(--night); color: var(--bone); border: 0; border-radius: 8px; padding: 10px; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; resize: vertical; tab-size: 2; }
-  #status { min-height: 1.4em; }
-  #status.error { color: var(--ember); }
-  #status.warn { color: var(--lantern); }
-  #pad { display: none; justify-content: space-between; align-items: center; user-select: none; touch-action: none; }
-  .dpad { display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); }
-  .dpad [data-btn="up"] { grid-area: 1 / 2; } .dpad [data-btn="left"] { grid-area: 2 / 1; }
-  .dpad [data-btn="right"] { grid-area: 2 / 3; } .dpad [data-btn="down"] { grid-area: 3 / 2; }
-  .face { display: flex; gap: 14px; align-items: center; }
-  #pad [data-btn] { background: var(--dusk); border-radius: 10px; display: grid; place-items: center; font-weight: bold; }
-  .face [data-btn] { width: 64px; height: 64px; border-radius: 50% !important; }
-  .face [data-btn="start"] { width: 64px; height: 30px; border-radius: 15px !important; font-size: 11px; }
-  #pad .down { background: var(--lantern) !important; color: var(--void); }
-  .keys { color: var(--fog); font-size: 13px; }
-  @media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
-  @media (pointer: coarse) { #pad { display: flex; } .keys { display: none; } }
-</style>
+<link rel="stylesheet" href="src/ui/gloam.css">
 </head>
-<body>
-<main>
-  <header>
-    <h1>GLOAM</h1>
-    <select id="pick" aria-label="Pick a game"></select>
-    <button id="run">Run my changes</button>
-    <span id="title"></span>
-  </header>
-  <div class="stage">
-    <div>
-      <canvas id="screen" tabindex="0" aria-label="Game screen"></canvas>
-      <p id="status" role="status"></p>
-      <div id="pad">
-        <div class="dpad"><div data-btn="up">▲</div><div data-btn="left">◀</div><div data-btn="right">▶</div><div data-btn="down">▼</div></div>
-        <div class="face"><div data-btn="start">START</div><div data-btn="b">B</div><div data-btn="a">A</div></div>
-      </div>
-      <p class="keys">Arrows or WASD to move &middot; Z = A &middot; X = B &middot; Enter = START</p>
+<body data-tab="play">
+<header class="top">
+  <h1>GLOAM</h1>
+  <input id="cartName" aria-label="Cart name" maxlength="32" spellcheck="false">
+  <select id="pick" aria-label="Open a game"></select>
+  <nav class="tabs" role="tablist">
+    <button data-tab="play" role="tab">Play</button>
+    <button data-tab="code" role="tab">Code</button>
+    <button data-tab="sprites" role="tab">Sprites</button>
+    <button data-tab="map" role="tab">Map</button>
+    <button data-tab="sounds" role="tab">Sounds</button>
+    <button data-tab="cards" role="tab">Show me</button>
+    <button data-tab="carts" role="tab">Carts</button>
+  </nav>
+</header>
+
+<main class="stage">
+  <section class="screenbox" aria-label="Game">
+    <canvas id="screen" tabindex="0" aria-label="Game screen"></canvas>
+    <div class="runbar">
+      <button id="runBtn" class="go">&#9654; Run</button>
+      <button id="undoBtn" title="Undo (Ctrl+Z)">Undo</button>
+      <span id="status" role="status"></span>
     </div>
-    <textarea id="code" spellcheck="false" aria-label="Game code"></textarea>
-  </div>
+    <div id="pad" aria-hidden="true">
+      <div class="dpad"><div data-btn="up">&#9650;</div><div data-btn="left">&#9664;</div><div data-btn="right">&#9654;</div><div data-btn="down">&#9660;</div></div>
+      <div class="face"><div data-btn="start">START</div><div data-btn="b">B</div><div data-btn="a">A</div></div>
+    </div>
+    <p class="keys">Arrows or WASD move &middot; Z = A &middot; X = B &middot; Enter = START</p>
+  </section>
+
+  <section class="panel" id="panel-play"></section>
+  <section class="panel" id="panel-code"></section>
+  <section class="panel" id="panel-sprites"></section>
+  <section class="panel" id="panel-map"></section>
+  <section class="panel" id="panel-sounds"></section>
+  <section class="panel" id="panel-cards"></section>
+  <section class="panel" id="panel-carts"></section>
 </main>
 <script type="module" src="src/main.js"></script>
 </body>

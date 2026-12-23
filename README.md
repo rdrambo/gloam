@@ -45,10 +45,17 @@ Node 20 or newer. No dependencies.
 | `src/lang/` | tokenizer, parser, error messages |
 | `src/machine/` | the machine: interpreter, palette, font, sounds |
 | `src/render/` | drawing (headless raster + canvas) |
+| `src/editor/` | editor logic Node can test: highlighting, pixels, map, notes, carts |
+| `src/cards/` | the show me cards |
+| `src/ui/` | the browser editors (thin) and the stylesheet |
 | `src/sound/`, `src/input/` | Web Audio and controls |
+| `games/` | the launch ten, their bots, and map helpers |
+| `src/player/` | attract mode (Node can run it) |
+| `src/carts/` | link carts, picture carts (own PNG reader and writer), the My carts shelf |
+| `manual.html` | the manual, styled as a magazine |
 | `examples/` | 20 short example programs |
 | `test/` | the test suite |
 
 ## Status
 
-Phases 1 and 2 are done: specs, interpreter, emulator core, 20 examples, tests. Next is phase 3 (editors), then the ten launch games. See `docs/plan.md`.
+All six phases are done. Start with `docs/report.md`: what got built, what to try first, and what's still rough. See `docs/plan.md`.

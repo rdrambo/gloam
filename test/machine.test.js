@@ -52,3 +52,42 @@ test('runs headless fast enough: 10 seconds of a busy game in well under a secon
   assert.equal(m.state, 'running');
   assert.ok(Date.now() - t0 < 1500);
 });
+
+test('glow: only what is inside a glow can be seen', () => {
+  const code = 'when start\n set background to 6\n spawn lamp at 80, 50\n set lamp.glow to 20\nend\n';
+  const buf = render(run(code, 1));
+  assert.equal(buf[58 * 192 + 70], 6, 'inside the glow');
+  assert.equal(buf[58 * 192 + 110], 7, 'soft edge is one shade darker'); // 22 px from centre
+  assert.equal(buf[5 * 192 + 5], 0, 'far away is dark');
+  const off = render(run(code.replace('set lamp.glow to 20', 'set lamp.glow to 0'), 1));
+  assert.equal(off[5 * 192 + 5], 6, 'no glow, no darkness');
+});
+
+test('glow is a number value with a default of 0', () => {
+  const m = run('when start\n spawn lamp at 1, 1\n set a to lamp.glow\nend\n', 1);
+  assert.equal(m.vars.get('a'), 0);
+});
+
+test('high score table keeps the top 5, best first', async () => {
+  const { addScore, readScores } = await import('../src/machine/scores.js');
+  const { memoryStorage } = await import('../src/machine/machine.js');
+  const st = memoryStorage();
+  for (const s of [10, 50, 30, 20, 40, 5]) addScore(st, 'g', s);
+  assert.deepEqual(readScores(st, 'g'), [50, 40, 30, 20, 10]);
+  assert.equal(addScore(st, 'g', 45).place, 2);
+  assert.equal(addScore(st, 'g', 1).place, 0);
+});
+
+test('finishing a game records the score and its place', () => {
+  const code = 'when start\n set score to 7\n game over\nend\n';
+  const m = run(code, 2);
+  assert.equal(m.place, 1);
+  assert.deepEqual(m.scores, [7]);
+  render(m);
+});
+
+test('attract screen draws without a machine', async () => {
+  const { attract, createBuffer } = await import('../src/render/raster.js');
+  const buf = attract(createBuffer(), 'Firefly jar', [30, 20], 0);
+  assert.ok(buf.some((c) => c === 15));
+});

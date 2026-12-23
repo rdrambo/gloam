@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLOAM Gazette - the manual</title>
+<link rel="stylesheet" href="src/ui/manual.css">
+</head>
+<body>
+<div class="paper">
+
+<header class="mast">
+  <div class="strip"><span>ISSUE 1</span><span>FOR EVERY GLOAM OWNER</span><span>FREE WITH YOUR CONSOLE</span></div>
+  <h1>GLOAM <span>GAZETTE</span></h1>
+  <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cover">
+    <canvas class="art big" data-sprite="manor:king" width="160" height="160"></canvas>
+    <div>
+      <p class="kicker">Inside this issue</p>
+      <ul class="contents">
+        <li><a href="#welcome">Welcome aboard</a></li>
+        <li><a href="#lessons">Five lessons: zero to game</a></li>
+        <li><a href="#typeins">Three games to type in</a></li>
+        <li><a href="#make">What will you make?</a></li>
+      </ul>
+      <p><a class="button" href="index.html">Switch on the console &rarr;</a></p>
+    </div>
+  </div>
+</header>
+
+<section id="welcome" class="cols">
+  <h2>Welcome aboard</h2>
+  <p class="lead">Your GLOAM is a little games machine that lives in a web page. It has a 192 by 128 screen, 24 colors, four sound voices and a d-pad with A, B and START. That's all. It's plenty.</p>
+  <p>Every game on it is written in GLOAM's own language, and you can open any of them and see how it works. Press <b>Code</b> on any game. Change a number. Press <b>Run</b>. That's the whole trick, and it's how lots of game makers started.</p>
+  <p>The ten games in the box are yours to break. Each one lists three numbers to try changing. If something goes wrong, GLOAM tells you which line and what it thinks happened, in plain words.</p>
+  <p>When you've made something, press <b>Carts</b> to save it, share it as a link, or save it as a picture cart: a picture of a cartridge with your whole game hidden inside. Drop a picture cart onto the screen to load it.</p>
+  <p class="sign">Have fun. Make a mess. - The Gazette</p>
+</section>
+
+<section id="lessons">
+  <h2 class="band">Five lessons: zero to game</h2>
+  <p class="howto">Open the console, choose <b>New blank cart</b>, press <b>Code</b>, and type each program in. Press <b>Run</b> to try it. No art needed: things you haven't drawn show up as little colored blobs with eyes.</p>
+
+<article class="lesson" id="lesson1">
+  <h3><span class="num">1</span> Hello, thing</h3>
+  <p>Everything on the screen is a <b>thing</b>. This makes one.</p>
+  <pre class="run">when start
+  spawn hero at 88, 56
+  say "hello!"
+end</pre>
+  <ul class="notes"><li><code>when start</code> runs once, at the very beginning.</li><li><code>spawn hero at 88, 56</code> makes a thing called hero. 88 across, 56 down.</li><li>Every block ends with <code>end</code>.</li></ul>
+  <p class="try"><b>Try this:</b> change 88 to 0. Where did it go?</p>
+</article>
+<article class="lesson" id="lesson2">
+  <h3><span class="num">2</span> Make it move</h3>
+  <p><code>every tick</code> runs 30 times a second. Check the buttons in there.</p>
+  <pre class="run">when start
+  spawn hero at 88, 56
+end
+
+every tick
+  if button left then move hero left 2
+  if button right then move hero right 2
+  if button up then move hero up 2
+  if button down then move hero down 2
+end</pre>
+  <ul class="notes"><li><code>button left</code> is yes while left is held down.</li><li><code>move hero left 2</code> moves it 2 pixels.</li></ul>
+  <p class="try"><b>Try this:</b> change every 2 to a 5. Zoom!</p>
+</article>
+<article class="lesson" id="lesson3">
+  <h3><span class="num">3</span> Touch it</h3>
+  <p>Games are mostly things bumping into things.</p>
+  <pre class="run">when start
+  set score to 0
+  spawn hero at 20, 56
+  spawn coin at 150, 56
+end
+
+every tick
+  if button left then move hero left 2
+  if button right then move hero right 2
+end
+
+when hero touches coin
+  remove other
+  change score by 10
+  play sound "coin"
+  spawn coin at random 10 to 170, 56
+end</pre>
+  <ul class="notes"><li><code>when hero touches coin</code> runs the moment they meet.</li><li><code>other</code> means the coin. <code>remove other</code> takes it away.</li><li>Set <code>score</code> and it shows at the top of the screen.</li></ul>
+  <p class="try"><b>Try this:</b> make each coin worth 100.</p>
+</article>
+<article class="lesson" id="lesson4">
+  <h3><span class="num">4</span> Remember and decide</h3>
+  <p>A <b>variable</b> remembers a number. <code>if</code> decides what to do.</p>
+  <pre class="run">when start
+  set lives to 3
+  spawn hero at 88, 100
+end
+
+every tick
+  if button left then move hero left 2
+  if button right then move hero right 2
+end
+
+every 1 seconds
+  spawn rock at random 0 to 176, -16 going down 2
+end
+
+when rock touches hero
+  remove it
+  change lives by -1
+  if lives is 0
+    game over
+  else
+    play sound "ouch"
+  end
+end</pre>
+  <ul class="notes"><li><code>set lives to 3</code> makes a variable. Lives show at the top too.</li><li><code>going down 2</code> makes the rock fall by itself.</li><li><code>game over</code> ends the game. <code>you win</code> is the happy one.</li></ul>
+  <p class="try"><b>Try this:</b> start with 9 lives, or make the rocks fall faster.</p>
+</article>
+<article class="lesson" id="lesson5">
+  <h3><span class="num">5</span> Lots of things</h3>
+  <p>Make many things, then tell all of them what to do.</p>
+  <pre class="run">when start
+  spawn hero at 88, 56
+  do make_bats
+end
+
+to make_bats
+  repeat 5 times
+    spawn bat at random 0 to 176, random 0 to 30
+  end
+end
+
+every tick
+  if button left then move hero left 2
+  if button right then move hero right 2
+  if button up then move hero up 2
+  if button down then move hero down 2
+  for each bat
+    move it toward hero 0.5
+  end
+end
+
+when bat touches hero
+  remove it
+  play sound "blip"
+  if count bat is 0 then do make_bats
+end</pre>
+  <ul class="notes"><li><code>to make_bats</code> is a recipe. <code>do make_bats</code> follows it.</li><li><code>for each bat</code> runs once for every bat. Inside, <code>it</code> is that bat.</li><li><code>count bat</code> is how many bats are left.</li></ul>
+  <p class="try"><b>Try this:</b> repeat 10 times instead of 5. Then make the bats faster than you.</p>
+</article>
+  <p class="next">That's nearly the whole language. The rest is on the <b>Show me</b> tab: little programs for chasing, jumping, shooting and more, each one ready to copy into your game.</p>
+</section>
+
+<section id="typeins">
+  <h2 class="band">Three games to type in</h2>
+  <p class="howto">Start a <b>New blank cart</b> and copy a listing in, line by line. The spaces at the start of lines are just to keep things tidy. If GLOAM finds a typo it'll show the line number: check that line against the page.</p>
+
+<article class="typein" id="rain">
+  <div class="typein-head"><span class="tag">TYPE-IN</span><h3>Rain catcher</h3><canvas class="art" data-sprite="firefly:goldfly" width="64" height="64"></canvas></div>
+  <p>Drops fall faster as your score goes up. Catch them in your bucket. Miss three and it's over.</p>
+  <pre class="run listing"># RAIN CATCHER
+# Catch the drops in your bucket. Miss 3 and it's over.
+when start
+  set score to 0
+  set lives to 3
+  set background to 9
+  spawn bucket at 88, 108
+  set bucket.color to 12
+end
+
+every tick
+  if button left then move bucket left 3
+  if button right then move bucket right 3
+  if bucket.x &lt; 0 then set bucket.x to 0
+  if bucket.x &gt; 176 then set bucket.x to 176
+end
+
+every 1 seconds
+  spawn drop at random 0 to 180, -10 going down 1 + score / 10
+  set last.color to 23
+  set last.w to 8
+  set last.h to 8
+end
+
+when bucket touches drop
+  remove other
+  change score by 1
+  play sound "coin"
+end
+
+when drop leaves screen
+  if it.y &gt; 100
+    change lives by -1
+    if lives is 0 then game over
+  end
+end</pre>
+  <p class="play"><a class="playlink" data-listing="rain" href="index.html">Play it now</a> &middot; or type it in yourself. It's more fun.</p>
+  <p class="tip"><b>Fiddle with it:</b> change <code>going down 1 + score / 10</code> to <code>going down 3</code> for a storm.</p>
+</article>
+<article class="typein" id="comet">
+  <div class="typein-head"><span class="tag">TYPE-IN</span><h3>Comet dodge</h3><canvas class="art" data-sprite="junk:ship1" width="64" height="64"></canvas></div>
+  <p>Fly up and down. Comets come from the right. Hang on for 30 seconds.</p>
+  <pre class="run listing"># COMET DODGE
+# Comets fly in from the right. Last 30 seconds to win.
+when start
+  set lives to 3
+  set timer to 30
+  set background to 0
+  spawn ship at 20, 56
+  set ship.color to 15
+end
+
+every tick
+  if button up then move ship up 2
+  if button down then move ship down 2
+  if ship.y &lt; 8 then set ship.y to 8
+  if ship.y &gt; 112 then set ship.y to 112
+  write "time " + timer at 140, 120
+end
+
+every tick
+  if random 1 to 30 is 1
+    spawn comet at 200, random 8 to 112 going left random 2 to 4
+    set last.color to 17
+  end
+end
+
+every 1 seconds
+  change timer by -1
+  if timer is 0 then you win
+end
+
+when comet touches ship
+  remove it
+  change lives by -1
+  play sound "boom"
+  if lives is 0 then game over
+end</pre>
+  <p class="play"><a class="playlink" data-listing="comet" href="index.html">Play it now</a> &middot; or type it in yourself. It's more fun.</p>
+  <p class="tip"><b>Fiddle with it:</b> set <code>timer</code> to 60 for a long haul, or let the ship move left and right too.</p>
+</article>
+<article class="typein" id="mole">
+  <div class="typein-head"><span class="tag">TYPE-IN</span><h3>Mole bonk</h3><canvas class="art" data-sprite="pumpkin:jack" width="64" height="64"></canvas></div>
+  <p>Moles pop up and hide again. Get over one and press A. Twenty bonks wins.</p>
+  <pre class="run listing"># MOLE BONK
+# Moles pop up for a moment. Get over one and press A.
+# 20 bonks wins. 5 that get away and you lose.
+when start
+  set score to 0
+  set lives to 5
+  set background to 13
+  spawn mallet at 88, 56
+  set mallet.color to 21
+end
+
+every tick
+  if button left then move mallet left 2
+  if button right then move mallet right 2
+  if button up then move mallet up 2
+  if button down then move mallet down 2
+end
+
+every 1 seconds
+  if count mole &lt; 3
+    spawn mole at random 1 to 10 * 16, random 1 to 6 * 16
+    set last.color to 20
+    set last.time to 60
+  end
+end
+
+every tick
+  for each mole
+    change it.time by -1
+    if it.time is 0
+      remove it
+      change lives by -1
+      if lives is 0 then game over
+    end
+  end
+end
+
+when button a
+  for each mole
+    if mallet touches it
+      remove it
+      change score by 1
+      play sound "blip"
+      if score is 20 then you win
+    end
+  end
+end</pre>
+  <p class="play"><a class="playlink" data-listing="mole" href="index.html">Play it now</a> &middot; or type it in yourself. It's more fun.</p>
+  <p class="tip"><b>Fiddle with it:</b> give the moles less <code>time</code> (try 30) and see how fast you are.</p>
+</article>
+</section>
+
+<section id="make" class="cols">
+  <h2>What will you make?</h2>
+  <p class="lead">Every game you've ever played started as somebody fiddling with something small. Here are some starts. Pick one and go.</p>
+  <ul class="ideas">
+    <li><b>A pet</b> that follows you round and gets hungry. Feed it by walking to the food.</li>
+    <li><b>A race</b> to the top of the screen with a friend on the same keyboard: one of you uses the arrows, the other uses A and B.</li>
+    <li><b>A shop</b>: coins drop, you pick them up, and when you have 10 your hero gets faster.</li>
+    <li><b>A haunted hallway</b>: copy the glow from Lantern maze so you only see what's near you.</li>
+    <li><b>A remix</b>: open a launch game, change every number you can find, and give it a new name.</li>
+    <li><b>Your family</b> as sprites. Everybody needs a sprite.</li>
+  </ul>
+  <p>When it's done, save it as a picture cart and send it to someone. Swapping games is half the fun.</p>
+  <p class="sign">See you next issue.</p>
+</section>
+
+<footer class="foot">The GLOAM Gazette is printed on imaginary paper. GLOAM is a made-up console. Every game, word and pixel here is original.</footer>
+</div>
+<script type="module" src="src/ui/manual.js"></script>
+</body>
+</html>

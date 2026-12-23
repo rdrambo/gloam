@@ -3,13 +3,14 @@ import { parse } from '../lang/parser.js';
 import { GloamError, suggest } from '../lang/errors.js';
 import { SCREEN_W, SCREEN_H, TICKS_PER_SECOND, kindColor, decodeImage } from './palette.js';
 import { BUILTIN_SOUNDS, parseNotes } from './sounds.js';
+import { addScore, readScores } from './scores.js';
 
 export const MAX_THINGS = 64;
 export const STEP_LIMIT = 200000; // instructions per tick before we call it stuck
 export const FAR_AWAY = 64;
 export const MESSAGE_TICKS = 60;
 const BUTTON_NAMES = ['up', 'down', 'left', 'right', 'a', 'b', 'start'];
-const BUILTIN_PROPS = new Set(['x', 'y', 'w', 'h', 'dx', 'dy', 'look', 'color', 'visible']);
+const BUILTIN_PROPS = new Set(['x', 'y', 'w', 'h', 'dx', 'dy', 'look', 'color', 'visible', 'glow']);
 
 // Small seeded random number generator, so test runs repeat exactly.
 function mulberry32(seed) {
@@ -84,7 +85,10 @@ export class Machine {
     this.writes = [];
     this.out = []; // sound and music requests made this tick
     this.music = null;
-    this.best = Number(this.storage.get(this.bestKey) || 0);
+    this.scores = readScores(this.storage, this.cart.name);
+    this.best = Math.max(Number(this.storage.get(this.bestKey) || 0), this.scores[0] || 0);
+    this.place = 0;
+    this.newBest = false;
     try {
       this.program = parse(this.cart.code || '');
     } catch (e) {
@@ -273,7 +277,7 @@ export class Machine {
         const t = {
           id: this.nextId++, kind: s.kind, alive: true, left: false, seen: false,
           x: this.num(this.eval(s.x, ctx), s.line, 'spawn'), y: this.num(this.eval(s.y, ctx), s.line, 'spawn'),
-          w: 16, h: 16, dx: 0, dy: 0, look: s.kind, color: kindColor(s.kind), visible: true, props: {},
+          w: 16, h: 16, dx: 0, dy: 0, look: s.kind, color: kindColor(s.kind), visible: true, glow: 0, props: {},
         };
         if (s.dir) {
           const sp = this.num(this.eval(s.speed, ctx), s.line, 'going');
@@ -358,10 +362,15 @@ export class Machine {
     this.state = state;
     this.tasks = [];
     const score = this.vars.get('score');
-    if (typeof score === 'number' && score > this.best) {
-      this.best = score;
-      this.newBest = true;
-      this.storage.set(this.bestKey, score);
+    if (typeof score === 'number' && score > 0) {
+      const r = addScore(this.storage, this.cart.name, score);
+      this.scores = r.table;
+      this.place = r.place;
+      if (score > this.best) {
+        this.best = score;
+        this.newBest = true;
+        this.storage.set(this.bestKey, score);
+      }
     }
     this.music = null;
     this.out.push({ type: 'stopmusic' });
@@ -438,7 +447,7 @@ export class Machine {
     const t = this.resolve(tg.obj, ctx, line);
     if (!t) return; // nothing there to change
     const p = tg.prop;
-    if (['x', 'y', 'w', 'h', 'dx', 'dy'].includes(p)) t[p] = this.num(v, line, `${p}`);
+    if (['x', 'y', 'w', 'h', 'dx', 'dy', 'glow'].includes(p)) t[p] = this.num(v, line, `${p}`);
     else if (p === 'color') t.color = this.colorValue(v, line);
     else if (p === 'visible') t.visible = this.truthy(v, line);
     else if (p === 'look') t.look = String(v).toLowerCase();

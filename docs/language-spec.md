@@ -68,7 +68,7 @@ How to point at a thing:
 | `other` | the second thing in a `touches` event |
 | `last` | the thing spawned most recently |
 
-Read or change a thing's values with a dot: `hero.x`, `set it.dy to -3`. Built-in values are `x`, `y`, `w`, `h`, `dx`, `dy`, `look`, `color`, `visible` (see the machine spec). Any other name makes a new value on that thing.
+Read or change a thing's values with a dot: `hero.x`, `set it.dy to -3`. Built-in values are `x`, `y`, `w`, `h`, `dx`, `dy`, `look`, `color`, `visible`, `glow` (see the machine spec). Any other name makes a new value on that thing.
 
 If an instruction tries to move or remove a thing that isn't there (all the ghosts are gone), it quietly does nothing. Reading a value from a thing that isn't there is an error, because the game is probably asking the wrong question.
 
